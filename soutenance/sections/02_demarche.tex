@@ -1,0 +1,64 @@
+%========================================================================
+\section{Démarche}
+% TIMING ~10 min : le coeur de la soutenance
+%========================================================================
+
+% Deux etapes sur la meme slide avec \only<1> / \only<2>
+\begin{frame}{Avant / après}
+  \only<1>{%
+    \begin{columns}[c]
+      \column{.47\textwidth}\centering
+        \placeholder{4cm}{capture avant}
+        \footnotesize Avant
+      \column{.06\textwidth}\centering $\to$
+      \column{.47\textwidth}\centering
+        \placeholder{4cm}{capture après}
+        \footnotesize Après
+    \end{columns}}
+  \only<2>{%
+    \begin{columns}[T]
+      \column{.5\textwidth}
+      \textbf{Apports}
+      \begin{itemize}\footnotesize
+        \item Gain 1
+        \item Gain 2
+      \end{itemize}
+      \column{.5\textwidth}
+      \textbf{Limites}
+      \begin{itemize}\footnotesize
+        \item Limite 1
+        \item Limite 2
+      \end{itemize}
+    \end{columns}}
+\end{frame}
+
+\begin{frame}{Architecture de la solution}
+  \centering
+  \begin{tikzpicture}[
+      node distance=1cm and 1.4cm,
+      box/.style={draw=Accent, very thick, rounded corners, fill=AccentClair,
+                  minimum width=2.6cm, minimum height=1cm, align=center, font=\small},
+      arrow/.style={-{Stealth[length=3mm]}, thick, GRIS}]
+    \node[box] (a) {Entrée};
+    \node[box, right=of a] (b) {Traitement};
+    \node[box, right=of b] (c) {Sortie};
+    \draw[arrow] (a) -- (b);
+    \draw[arrow] (b) -- (c);
+  \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Résultats}
+  \centering
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Indicateur} & \textbf{Avant} & \textbf{Après} \\
+    \midrule
+    Temps par campagne & 2 j & 2 h \\
+    Couverture         & 40\,\% & 85\,\% \\
+    \bottomrule
+  \end{tabular}
+  \vskip 12pt
+  \begin{exampleblock}{À retenir}
+    \footnotesize Le résultat principal en une phrase.
+  \end{exampleblock}
+\end{frame}

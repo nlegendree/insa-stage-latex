@@ -1,0 +1,31 @@
+# Fichiers générés par LaTeX
+*.aux
+*.log
+*.toc
+*.out
+*.blg
+*.bbl
+*.bcf
+*.run.xml
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+*.glo
+*.gls
+*.glg
+*.glsdefs
+*.acn
+*.acr
+*.alg
+*.ist
+*.lof
+*.lot
+*.xdy
+_minted*/
+
+# PDF compilés (retirez ces lignes si vous voulez versionner vos PDF finaux)
+rapport/rapport.pdf
+soutenance/presentation.pdf

@@ -1,0 +1,63 @@
+%==================================================================
+% Chapitre 2 : Mise en œuvre de la démarche ingénieur (~7 pages)
+% Le cœur du rapport. Ce fichier montre les éléments LaTeX les plus utiles :
+% citation, figure, schéma TikZ, tableau, bloc de code.
+%==================================================================
+
+\section{Analyse de l'existant}
+
+Décrivez la situation de départ et les limites constatées. Citez vos
+sources avec \verb|\autocite{cle}|, les entrées étant dans
+\texttt{rapport.bib} \autocite{exemple_article}. Une annexe se référence
+avec \verb|\ref| : voir la figure~\ref{fig:annexe-exemple}.
+
+\section{Solution proposée}
+
+\subsection{Un schéma TikZ}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        node distance=1.2cm and 1.6cm,
+        box/.style={draw=BLEU, very thick, rounded corners, fill=BLEU!8,
+                    minimum width=2.8cm, minimum height=1cm, align=center},
+        arrow/.style={-{Stealth[length=3mm]}, thick, GRIS}
+    ]
+        \node[box] (entree) {Entrée};
+        \node[box, right=of entree] (traitement) {Traitement};
+        \node[box, right=of traitement] (sortie) {Sortie};
+        \draw[arrow] (entree) -- (traitement);
+        \draw[arrow] (traitement) -- (sortie);
+    \end{tikzpicture}
+    \caption{Exemple de schéma d'architecture}
+    \label{fig:schema-exemple}
+\end{figure}
+
+\subsection{Un tableau}
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{0.85\textwidth}{lXc}
+        \toprule
+        \textbf{Critère} & \textbf{Description} & \textbf{Score} \\
+        \midrule
+        Coût        & Temps et argent nécessaires      & 3/5 \\
+        Fiabilité   & Taux de réussite observé         & 4/5 \\
+        Maintenance & Effort pour faire évoluer l'outil & 2/5 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Exemple de grille de comparaison}
+    \label{tab:exemple}
+\end{table}
+
+\subsection{Un bloc de code}
+
+\begin{minted}[fontsize=\small, frame=lines, framesep=2mm]{python}
+def bonjour(nom: str) -> str:
+    return f"Bonjour {nom} !"
+\end{minted}
+
+\section{Résultats}
+
+Mesurez ce que la solution a apporté : chiffres, retours des équipes,
+limites.

@@ -1,0 +1,87 @@
+%========================================================================
+%  SOUTENANCE DE STAGE - template INSA (Beamer, theme Simple, 16:9)
+%  Compiler depuis ce dossier (soutenance/) : latexmk -pdf presentation.tex
+%  Modifiez les champs marqués "A REMPLIR" puis les fichiers de sections/.
+%========================================================================
+
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+
+% Le theme est dans packages/ : rien a installer
+\makeatletter
+\def\input@path{{packages/}}
+\makeatother
+
+\usetheme{Simple}
+
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\graphicspath{{./}{../}} % images/ est partagé à la racine du dépôt
+\usepackage{booktabs}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+% Couleurs d'accent pour les schemas TikZ (a adapter a votre charte)
+\definecolor{Accent}{HTML}{E42618}       % rouge INSA
+\definecolor{AccentClair}{HTML}{FBE9E7}
+\definecolor{GRIS}{cmyk}{0.7,0.6,0.5,0.3}
+
+% \placeholder{hauteur}{texte} : cadre gris a la place d'une image pas encore prete
+\newcommand{\placeholder}[2]{%
+  \begin{center}\setlength{\fboxsep}{0pt}%
+  \colorbox{InvisibleBlue}{\framebox[0.82\linewidth]{\rule{0pt}{#1}%
+  \textcolor{gray}{\footnotesize [#2]}}}\end{center}}
+
+% Logo INSA en bas a gauche de chaque slide
+\addtobeamertemplate{footline}{}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west, xshift=6pt, yshift=3pt]
+      at (current page.south west){\includegraphics[height=0.5cm]{images/INSALogo}};
+  \end{tikzpicture}%
+}
+
+% Slide "Partie N" automatique avant chaque \section
+\AtBeginSection[]{%
+  \begin{frame}[plain]
+    \centering
+    \vfill
+    {\usebeamercolor[fg]{structure}\large Partie \insertsectionnumber}\\[10pt]
+    {\Huge\bfseries\insertsection}
+    \vfill
+  \end{frame}}
+
+%========================================================================
+\title[Titre court]{Titre de la soutenance}            % A REMPLIR
+\subtitle{Stage ingénieur chez Nom de l'entreprise}    % A REMPLIR
+\author[Prénom Nom]{Prénom Nom}                        % A REMPLIR
+\institute[INSA]{%
+  Département XXX \\                                   % A REMPLIR
+  INSA Rouen Normandie
+  \vskip 3pt}
+\date{\today}
+
+%========================================================================
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Plan}
+  \tableofcontents
+\end{frame}
+
+\include{sections/01_contexte}
+\include{sections/02_demarche}
+\include{sections/03_conclusion}
+\include{sections/sources}
+
+\begin{frame}
+  \Huge{\centerline{Merci de votre attention}}
+  \vskip 12pt
+  \normalsize{\centerline{\textcolor{gray}{Questions ?}}}
+\end{frame}
+
+\end{document}

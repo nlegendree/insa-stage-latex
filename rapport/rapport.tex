@@ -1,0 +1,129 @@
+%==================================================================
+%  RAPPORT DE STAGE - template INSA
+%  Compiler depuis ce dossier (rapport/) : make
+%  Modifiez les champs marqués "A REMPLIR" puis les fichiers de sections/.
+%==================================================================
+\documentclass[12pt,a4paper]{report}
+\usepackage{charte_graphique_INSA/classeRapport} % charte graphique INSA
+\usepackage{float}
+\usepackage{minted}        % blocs de code colorés (nécessite -shell-escape et pygments)
+\usepackage{amssymb}
+\usepackage{pifont}
+\usepackage{appendix}
+\usepackage[backend=biber]{biblatex}
+\usepackage{csquotes}
+\usepackage{longtable}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{placeins}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes}
+
+% Acronymes et lexique : définis dans sections/lexique.tex
+% acronym : sépare acronymes et lexique ; toc : les ajoute au sommaire
+\usepackage[acronym,toc]{glossaries}
+\renewcommand*{\glstextformat}[1]{#1}
+\makeglossaries
+\renewcommand{\glsclearpage}{}
+\loadglsentries{sections/lexique}
+
+\titlespacing*{\chapter}{0pt}{-30pt}{20pt}
+\setlongtables
+\addbibresource{rapport.bib}
+\graphicspath{{./}{../}} % images/ est partagé à la racine du dépôt
+
+\hypersetup
+{
+ pdftitle={Rapport de stage -- Prénom NOM -- 2026},   % A REMPLIR
+ pdfauthor={Prénom NOM},                               % A REMPLIR
+ pdfsubject={Rapport de stage chez Entreprise},        % A REMPLIR
+ pdfkeywords={},
+}
+
+\begin{document}
+
+\PageDeGarde%
+{logo_entreprise}% Logo entreprise (non affiché sur la couverture actuelle)
+{RAPPORT DE STAGE}% Titre du document
+{1er février - 30 juin 2026}% Dates                 A REMPLIR
+{Nom de l'entreprise}% Entreprise                    A REMPLIR
+{Prénom Nom}% Auteur                                 A REMPLIR
+
+% En-tête des pages intérieures : logo INSA à gauche, logo entreprise au centre
+% (remplacez images/logo_entreprise.pdf par le logo de votre entreprise)
+\Page{INSALogo}{logo_entreprise}
+
+\newpage
+\thispagestyle{empty}
+~ % page blanche (verso de la couverture)
+\newpage
+
+% Remerciements [1 page]
+\chapter*{Remerciements}
+\setcounter{page}{1}
+\addcontentsline{toc}{chapter}{Remerciements}
+\chaptermark{Remerciements}{}
+\input{sections/remerciements}
+\newpage
+
+% Sommaire, liste des figures et des tableaux sur une même page
+\setcounter{tocdepth}{2}
+\begingroup
+  \let\oldclearpage\clearpage
+  \let\oldcleardoublepage\cleardoublepage
+  \let\clearpage\relax
+  \let\cleardoublepage\relax
+  \tableofcontents
+  \vspace{10em}
+  \phantomsection
+  \listoffigures
+  \vspace{5em}
+  \phantomsection
+  \listoftables
+  \let\clearpage\oldclearpage
+  \let\cleardoublepage\oldcleardoublepage
+\endgroup
+
+%==================================================================
+% CONTENU PRINCIPAL
+% Ajoutez, renommez ou supprimez des chapitres librement.
+%==================================================================
+
+\chapter{Contexte et objectifs}
+\chaptermark{Contexte et objectifs}
+\input{sections/contexte_objectifs}
+
+\chapter{Mise en œuvre de la démarche ingénieur}
+\chaptermark{Démarche ingénieur}
+\input{sections/demarche_ingenieur}
+
+\chapter{Prise de recul et impact}
+\chaptermark{Prise de recul et impact}
+\input{sections/recul_et_impact}
+
+\chapter{Conclusion}
+\chaptermark{Conclusion}
+\input{sections/conclusion}
+
+%==================================================================
+% APRES LE CONTENU
+%==================================================================
+
+\chapter*{Bibliographie}
+\addcontentsline{toc}{chapter}{Bibliographie}
+\markboth{Bibliographie}{}
+\input{sections/bibliographie}
+
+\printglossary[type=\acronymtype, title=Acronymes, style=altlist]
+\printglossary[title=Lexique, style=altlist]
+
+\clearpage
+\fancyhead[R]{\begin{flushright}Annexes\end{flushright}} % en-tête fixe pour les annexes
+\chapter*{Annexes}
+\addcontentsline{toc}{chapter}{Annexes}
+\input{sections/annexes}
+
+\end{document}

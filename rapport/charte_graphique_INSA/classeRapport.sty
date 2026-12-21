@@ -1,0 +1,216 @@
+%%%%%
+% Classe pour réaliser des rapports aux couleurs de l'INSA V3.0
+%%%%%
+
+%%%%%
+% Auteur initial inconnu.
+% Modifié, vectorisé et actualisé par Jean-Baptiste Louvet
+% Adaptations par Yves Le Guennec
+% Mise à jour à la charte graphique 2023, par Alexis Imbert et Kévin Laurent
+%%%%%
+
+
+\usepackage[french]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tgpagella}
+\usepackage{graphicx}
+\usepackage[left=2cm, right=2cm, top=4.7cm, bottom=5cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tcolorbox}
+\usepackage{lastpage}
+\usepackage{eso-pic}
+\usepackage{ifthen}
+\usepackage{titlesec}
+\usepackage{etoolbox}
+
+\setlength{\headheight}{53.351pt}
+
+\definecolor{GRIS}{cmyk}{0.7,0.6,0.5,0.3}
+\definecolor{BLEU}{cmyk}{1,0.9,0.1,0}
+\definecolor{BLANC}{rgb}{1, 1, 1}
+
+\pagestyle{fancyplain}
+
+\newenvironment{resume}[1]{%
+  \setlength{\parindent}{0pt}% Supprimer l'indentation
+  \begin{centering}% Aligner le texte à gauche
+  \textbf{\textit{ {#1} }}\\% Afficher le titre en gras et italique
+  \end{centering}%
+  \begin{flushleft}% Aligner le texte à gauche
+  \vspace{0.5cm}% Ajouter un espace entre le titre et le texte
+  \end{flushleft}%
+}{%
+}
+
+\titleformat{\chapter}[hang]     % type de format : 'hang' pour garder la numérotation
+  {\normalfont\Huge\bfseries}    % style de texte
+  {\thechapter.}                 % affichage du numéro suivi d’un point
+  {1em}                          % espace entre numéro et titre
+  {}                             % ce qui précède le titre
+
+
+% \renewcommand{\chaptermark}[1]{%
+%   \ifthenelse{\value{secnumdepth} > -1 \AND \value{chapter} > 0}
+%     {\markboth{\thechapter. #1}{}}
+%     {\markboth{#1}{}}
+% }
+\renewcommand{\chaptermark}[1]{%
+  \markboth{%
+    \ifnum\value{secnumdepth}>0
+      \ifnum\value{chapter}>0 \thechapter. ~\fi
+    \fi
+    #1
+  }{}
+}
+
+
+\hypersetup
+{
+ %%   Liens
+ colorlinks=true,
+ linkcolor=black,
+ filecolor=blue,
+ urlcolor=blue
+}
+\definecolor{GRIS}{cmyk}{0.7,0.6,0.5,0.3}
+
+
+\newcommand{\PageDeGarde}[5]
+{
+    \thispagestyle{empty}
+    \AddToShipoutPictureBG*{\includegraphics[width=\paperwidth,height=\paperheight]{charte_graphique_INSA/couverture_simple_generic.pdf}}
+    % \begin{picture}(0,0)% Logo INSA
+    %     \put(-35,70){
+    %         \includegraphics[width=0.58\textwidth]{charte_graphique_INSA/INSALogo.pdf}
+    %     }
+    %     \put(-35,5){ %Logo de l'entreprise
+    %         \includegraphics[width=0.58\textwidth]{images/#1.png}
+    %     }
+    %     \put(-35, 0){ % Pour le titre du document
+    %             \begin{minipage}{0.62\textwidth}
+    %                 \raggedright
+    %                 \LARGE
+    %                 \textbf{#2} \\
+    %                 \large
+    %                 \raggedleft
+    %                 \textbf{#3}
+    %             \end{minipage}
+    %     }
+    %     \put(-42,-145){ % Pour les auteurs
+    %             \color{GRIS}
+    %             \begin{minipage}
+    %                 {6.8cm} \large \raggedleft #4
+    %             \end{minipage}
+    %     }
+    %     \put(-80,-685){
+    %         \color{GRIS}{
+    %             %%   Texte en bas a droite : en gris	et en grand
+    %             \begin{minipage}{20cm}
+    %                 \raggedleft \large #5
+    %             \end{minipage}
+    %         }
+    %     }
+    % \end{picture}
+
+        \begin{picture}(0,0)
+
+        % Logo INSA en haut à gauche
+        \put(-19,65){
+            \includegraphics[width=0.5\textwidth]{charte_graphique_INSA/INSALogo.pdf}
+        }
+
+        % Titre principal (ex: RAPPORT DE STAGE)
+        \put(-15,-10){
+            \begin{minipage}{0.7\textwidth}
+                \Huge \textbf{#2} \\[0.2em]
+                \large #3
+            \end{minipage}
+        }
+
+        % Sujet (ex: POTIONS)
+        \put(-15,-70){
+            \begin{minipage}{0.7\textwidth}
+                \Large \textbf{#4}
+            \end{minipage}
+        }
+
+        % Nom de l'étudiant (en bas à gauche)
+        \put(-15,-115){
+            \color{GRIS}
+            \begin{minipage}{0.7\textwidth}
+                \large #5
+            \end{minipage}
+        }
+
+        % \put(-15,-160){
+        %     \color{red}
+        %     \begin{minipage}{0.7\textwidth}
+        %         \Large \textbf{CONFIDENTIEL}
+        %     \end{minipage}
+        % }
+
+    \end{picture}
+}
+
+\newcommand{\Page}[2]
+{
+    % Header
+
+    \fancyhead[L]{
+    \begin{picture}(0,0)
+    \put(-30,40)
+    {
+        \includegraphics[height=1.5cm]{charte_graphique_INSA/#1}
+    }
+    \end{picture}
+    }
+    \fancyhead[C]{
+    \begin{picture}(0,0)
+    \put(-80,47)
+    {
+        \includegraphics[height=1cm]{images/#2}
+    }
+    \end{picture}
+    }
+    \fancyhead[R]{
+    \begin{flushright}
+        \leftmark
+    \end{flushright}
+    }
+
+
+
+
+    % Footer
+    \fancyfootoffset{0pt}
+    \fancyfoot[L]
+    {
+    % \begin{picture}(0,0)
+    % \put(0,-46) % Ajustez la valeur -46 pour aligner avec le numéro de page
+    % {
+    %     \textcolor{red}{\textbf{Rapport confidentiel}}
+    % }
+    % \end{picture}
+    }
+    \fancyfoot[C]{}
+    \fancyfoot[R]
+    {
+    \begin{picture}(0,0)
+    % Pour mettre le numéro de page centré dans l'image en bas à droite
+    \put(-25,-60)
+    {
+        \includegraphics[scale=1]{charte_graphique_INSA/foot-logo-pfe.png}
+    }
+    \put(8, -46)
+      {
+      \begin{minipage}{12mm}
+        \centering
+         \color{BLANC}{\thepage/\pageref*{LastPage}}
+      \end{minipage}
+      }
+    \end{picture}
+    }%
+}
